@@ -130,7 +130,7 @@ async function loadCjkSubset(text: string): Promise<Font[]> {
 // Building blocks
 // ---------------------------------------------------------------------------
 
-const SITE_ICON_DATA_URI = svgDataUri(readFileSync("static/icon.svg", "utf8"));
+const SITE_ICON_DATA_URI = `data:image/png;base64,${readFileSync("static/icon-128.png").toString("base64")}`;
 
 const ICON_SIZE = 32;
 

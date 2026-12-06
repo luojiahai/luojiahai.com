@@ -7,7 +7,7 @@ description: Things about me.
 
 This is my website. I update it whenever I feel like it, and anything could show up here. "luojiahai" is the Pinyin (Mandarin romanization) of my Chinese name, and it's my username on (almost) every platform. If you can't find me somewhere, either someone took the name or I'm not on that platform.
 
-<div class="content-logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="luojiahai"><path fill="none" stroke="currentColor" stroke-width="17" stroke-linecap="square" d="M22 32h84M22 96h84M22 64c14-18 28-18 42 0s28 18 42 0"/></svg></div>
+<div class="content-logo not-prose"><img src="/icon-128.png" alt="luojiahai" width="128" height="128"></div>
 
 I'm an INTJ (the grumpy purple old man type) and a Cancer (I don't usually mention that, since I don't really get star signs). I was born in Haizhu District, Guangzhou, Guangdong Province, People's Republic of China, later moved to Australia, and now live in Melbourne. I'm not a big fan of Australia. It's really boring. I wouldn't recommend coming.
 
