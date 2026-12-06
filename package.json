@@ -26,6 +26,7 @@
     "qrcode": "^1.5.4",
     "rehype-pretty-code": "^0.14.4",
     "satori": "^0.28.0",
+    "sharp": "^0.34.5",
     "svelte": "^5.56.5",
     "svelte-check": "^4.7.3",
     "tailwindcss": "^4.3.3",
