@@ -7,8 +7,6 @@ description: Things about me.
 
 This is my website. I update it whenever I feel like it, and anything could show up here. "luojiahai" is the Pinyin (Mandarin romanization) of my Chinese name, and it's my username on (almost) every platform. If you can't find me somewhere, either someone took the name or I'm not on that platform.
 
-<div class="content-logo not-prose"><img src="/icon-128.png" alt="luojiahai" width="128" height="128"></div>
-
 I'm an INTJ (the grumpy purple old man type) and a Cancer (I don't usually mention that, since I don't really get star signs). I was born in Haizhu District, Guangzhou, Guangdong Province, People's Republic of China, later moved to Australia, and now live in Melbourne. I'm not a big fan of Australia. It's really boring. I wouldn't recommend coming.
 
 I write code for a living, except the code is all written by AI. I work full-time at a local company that isn't big tech, and in my spare time I tinker with random stuff. Back in university I still programmed the artisanal, old-school way: writing code on paper with a pen. No exaggeration.

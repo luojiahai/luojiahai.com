@@ -377,16 +377,6 @@
     vertical-align: top;
   }
 
-  .post-content .content-logo {
-    display: flex;
-    justify-content: center;
-    margin-block: 2.5rem;
-  }
-  .post-content .content-logo img {
-    width: 4rem;
-    height: 4rem;
-  }
-
   /* Dot matrix / thermal print texture */
   .thermal-texture,
   .printed-card {
