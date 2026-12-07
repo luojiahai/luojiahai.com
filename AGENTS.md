@@ -67,9 +67,9 @@
 - `assets/icon.jpg`: source of truth for the site icons and logo. `pnpm icons`
   (`scripts/generate-icons.mjs`, via sharp) regenerates `static/{favicon.ico,
   icon.png,icon-192.png,apple-icon.png,icon-128.png}` from it; commit the
-  regenerated files. The header brand plate, the About page logo, and the OG
-  card footer all show `static/icon-128.png`. The source is a raster
-  poster, so there is no SVG icon and no Safari `mask-icon`.
+  regenerated files. The header brand plate and the OG card footer show
+  `static/icon-128.png`. The source is a raster poster, so there is no SVG
+  icon and no Safari `mask-icon`.
 - Root config: `svelte.config.js`, `vite.config.ts`, `velite.config.ts`,
   `wrangler.jsonc`, `tsconfig.json`, `pnpm-workspace.yaml` (the build
   allowlist). pnpm blocks a just-published dependency until it clears the
