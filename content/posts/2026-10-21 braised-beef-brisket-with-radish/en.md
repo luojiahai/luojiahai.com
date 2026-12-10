@@ -14,9 +14,9 @@ date: "2026-10-21"
 
 Cantonese · Main · About 2.5 hours
 
-> The amounts are a reference only. Adjust them as you see fit.
-
 ## Ingredients
+
+The amounts are a reference only. Adjust them as you see fit.
 
 | Ingredient | Amount |
 | --- | --- |
