@@ -78,6 +78,7 @@ const dictionary = {
     brandName: "LUOJIAHAI",
     brandTagline: "The sky is not the limit.",
     backToPosts: "← BACK TO POSTS",
+    viewAll: "VIEW ALL →",
     backToAbout: "← BACK TO ABOUT",
     allPosts: "← ALL POSTS",
     notFoundStatus: "Paper Tray Empty",

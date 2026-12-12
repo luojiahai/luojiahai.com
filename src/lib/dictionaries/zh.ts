@@ -46,6 +46,7 @@ const dictionary: Dictionary = {
     brandName: "LUOJIAHAI",
     brandTagline: "The sky is not the limit.",
     backToPosts: "← 返回文章",
+    viewAll: "查看全部 →",
     backToAbout: "← 返回关于",
     allPosts: "← 全部文章",
     notFoundStatus: "纸空了",
