@@ -165,13 +165,6 @@
     });
   });
 
-  // Keep the indicator light's pulse in sync with wall-clock time so it
-  // doesn't visually reset on client-side navigations.
-  let indicatorDelay = $state("0ms");
-  onMount(() => {
-    indicatorDelay = `-${Date.now() % 2000}ms`;
-  });
-
   const currentYear = new Date().getFullYear();
 </script>
 
@@ -198,16 +191,6 @@
     <div
       class="printer-header-border dark:border dark:border-white/[0.06] rounded-t-[2.5rem] rounded-b-sm overflow-hidden relative z-10"
     >
-      <!-- Dark mode ambient glow — soft top light spill -->
-      <div
-        class="hidden dark:block absolute inset-0 pointer-events-none"
-        aria-hidden="true"
-      >
-        <div
-          class="absolute -top-[40%] left-1/2 h-[80%] w-[120%] -translate-x-1/2 bg-[radial-gradient(ellipse_at_center,color-mix(in_srgb,var(--color-printer-accent-dark)_6%,transparent)_0%,color-mix(in_srgb,var(--color-printer-accent-dark)_1.8%,transparent)_42%,transparent_70%)]"
-        ></div>
-      </div>
-
       <!-- Top part - Brand & Nav -->
       <div
         class="relative bg-printer-body px-6 pb-4.75 pt-6 dark:bg-printer-body-dark sm:px-10 sm:pb-6 sm:pt-8"
@@ -217,8 +200,7 @@
             class="relative w-3.5 h-3.5 rounded-full bg-black/10 dark:bg-black/40 flex items-center justify-center"
           >
             <div
-              class="h-2.5 w-2.5 motion-safe:animate-[pulse_2.4s_infinite] rounded-full bg-printer-lamp shadow-[0_0_8px_color-mix(in_srgb,var(--color-printer-lamp)_50%,transparent),inset_0_-1px_2px_rgba(0,0,0,0.28)] dark:bg-printer-lamp-dark dark:shadow-[0_0_8px_color-mix(in_srgb,var(--color-printer-lamp-dark)_60%,transparent),inset_0_-1px_2px_rgba(0,0,0,0.28)]"
-              style:animation-delay={indicatorDelay}
+              class="h-2.5 w-2.5 rounded-full bg-printer-lamp shadow-[0_0_8px_color-mix(in_srgb,var(--color-printer-lamp)_50%,transparent),inset_0_-1px_2px_rgba(0,0,0,0.28)] dark:bg-printer-lamp-dark dark:shadow-[0_0_8px_color-mix(in_srgb,var(--color-printer-lamp-dark)_60%,transparent),inset_0_-1px_2px_rgba(0,0,0,0.28)]"
             ></div>
             <div
               class="absolute inset-0 rounded-full border border-black/10 dark:border-white/5 shadow-inner pointer-events-none"
@@ -240,7 +222,7 @@
                 class="absolute -inset-2 rounded-full bg-black/5 dark:bg-white/[0.08] shadow-inner"
               ></div>
               <img
-                class="relative z-10 h-9 w-9 rounded-full shadow-sm ring-1 ring-black/10 dark:shadow-[0_0_12px_color-mix(in_srgb,var(--color-printer-accent-dark)_8%,transparent)] dark:ring-white/[0.15] sm:h-10 sm:w-10"
+                class="relative z-10 h-9 w-9 rounded-full shadow-sm ring-1 ring-black/10 dark:ring-white/[0.15] sm:h-10 sm:w-10"
                 src="/icon-128.png"
                 alt=""
                 width="40"

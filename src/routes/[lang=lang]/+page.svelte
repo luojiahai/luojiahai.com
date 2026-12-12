@@ -80,7 +80,7 @@
       href={dictionary.urls.projects}
       class="mt-3 inline-flex items-center gap-1 font-mono text-data text-printer-accent hover:underline dark:text-printer-accent-dark"
     >
-      VIEW ALL →
+      {dictionary.labels.viewAll}
     </a>
   </PrintedSection>
 
@@ -93,7 +93,7 @@
       href={dictionary.urls.posts}
       class="mt-3 inline-flex items-center gap-1 font-mono text-data text-printer-accent hover:underline dark:text-printer-accent-dark"
     >
-      VIEW ALL →
+      {dictionary.labels.viewAll}
     </a>
   </PrintedSection>
 
