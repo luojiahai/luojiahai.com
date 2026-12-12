@@ -118,7 +118,7 @@
 >
   <div class="bulb-sway relative">
     <div class="bulb-glow absolute"></div>
-    <svg width="100" height="190" viewBox="0 0 100 190" fill="none" class="bulb-svg relative block">
+    <svg width="100" height="190" viewBox="0 0 100 190" fill="none" class="relative block">
       <defs>
         <radialGradient id="light-switch-diffuser" cx="0.5" cy="0.42" r="0.75">
           <stop offset="0" style="stop-color: var(--lamp-diffuser-0)" />
@@ -238,7 +238,6 @@
     --lamp-diffuser-2: #ffcd78;
     --lamp-diffuser-3: #ffb45a;
     --lamp-rim: rgba(255, 226, 170, 0.55);
-    --lamp-shadow: rgba(255, 190, 100, 0.4);
     --lamp-glow-core: rgba(255, 216, 130, 0.55);
     --lamp-glow-edge: rgba(255, 190, 100, 0.2);
     --lamp-warmth-core: rgba(255, 190, 110, 0.14);
@@ -265,7 +264,7 @@
   /* Light falls off with distance from the bulb */
   .lamp-shade {
     background: radial-gradient(
-      140% 140% at var(--lamp-x) 135px,
+      140% 140% at var(--lamp-x) 130px,
       rgba(0, 0, 0, 0) 0%,
       rgba(0, 0, 0, 0.05) 22%,
       rgba(0, 0, 0, 0.16) 45%,
@@ -277,7 +276,7 @@
   /* Warm incandescent spill close to the bulb */
   .lamp-warmth {
     background: radial-gradient(
-      620px circle at var(--lamp-x) 135px,
+      620px circle at var(--lamp-x) 130px,
       var(--lamp-warmth-core),
       var(--lamp-warmth-edge) 45%,
       transparent 72%
@@ -308,23 +307,16 @@
     animation: light-switch-sway 9s ease-in-out infinite;
   }
 
-  .bulb-svg {
-    filter: none;
-    transition: filter 130ms ease-out;
-  }
-  :global(.dark) .bulb-svg {
-    filter: drop-shadow(0 0 18px var(--lamp-shadow));
-  }
-
   .bulb-glow {
-    left: -8px;
-    top: 72px;
-    width: 116px;
-    height: 116px;
+    left: -30px;
+    top: 50px;
+    width: 160px;
+    height: 160px;
     border-radius: 9999px;
     background: radial-gradient(
       closest-side,
       var(--lamp-glow-core),
+      var(--lamp-glow-core) 25%,
       var(--lamp-glow-edge) 55%,
       transparent 100%
     );
