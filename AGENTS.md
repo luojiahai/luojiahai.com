@@ -1,94 +1,80 @@
 # Repository Guidelines
 
-`CLAUDE.md` is a symlink to `AGENTS.md`; edit `AGENTS.md`.
+`CLAUDE.md` is a symlink to `AGENTS.md`. Edit `AGENTS.md`.
 
-## Project Structure & Module Organization
-- `src/routes/`: SvelteKit routes with `[lang=lang]/` i18n prefix. The blog
-  lives under `posts/`, which covers the list, `[slug]/`, and
-  `categories/[categorySlug]/`. Standalone pages: `projects/` (the project
-  list from `content/projects/`) and `about/` (prose from
-  `content/pages/about/`). The gear list, from `content/use/`, lives at
-  `about/use/`. It has no nav tab; the About prose links to it.
-  Endpoints: `feed/` (runtime RSS), `api/social/` (runtime profile stats),
-  `og/` (prerendered OG images), `sitemap.xml/`, `robots.txt/`.
-- `src/lib/components/`: Svelte components (printer shell UI, printed
-  elements, post list/content).
-- `src/lib/dictionaries/`: i18n strings (`en.ts` is the canonical shape,
-  `zh.ts` must match). Keep keys in sync. **Page content belongs in
-  `content/`; the dictionaries hold UI strings and typed config only.** Two
-  deliberate exceptions stay put: `contacts`, because `kind` binds to
-  `SocialCardKind`, which picks both the hover card and its icon
-  (`socialCardIcons` in `src/lib/social.ts`), so moving it to YAML would
-  sever that type-checked link to translate one field; and `social`, which
-  is hover-card chrome, meaningless outside `SocialHoverCard.svelte`.
-  Anything with a reader as its audience — prose, a list, a blurb — goes in
-  `content/`.
-- `src/lib/site-config.ts`: `SITE_URL`, the one origin every absolute URL
-  (canonical, OG, feed, sitemap, JSON-LD, share links) is built from. Nothing
-  else lives there. The mascot on the printer's top edge is a single
-  always-on component, `PrinterRobot.svelte`, with its styles in the
-  `.robot-*` block in `app.css`. The `src/app.html` pre-paint script mirrors
-  the `color-mode` values and holds a `preload` class on `<html>` until
-  `load`; `app.css` disables transitions under it. Without the class, a
-  layout forced before the stylesheet lands (Web Inspector, a password
-  manager) makes WebKit animate every transition from UA defaults.
-  It also links the Google Fonts stylesheet, so the font CSS downloads
-  alongside the app stylesheet rather than waiting on a CSS `@import`.
+## Project Structure
+- `src/routes/`: SvelteKit routes under a `[lang=lang]/` i18n prefix. The
+  blog is `posts/`, which covers the list, `[slug]/`, and
+  `categories/[categorySlug]/`. `projects/` renders `content/projects/`,
+  `about/` renders `content/pages/about/`, and `about/use/` renders
+  `content/use/`. The gear list has no nav tab; the About prose links to it.
+  Endpoints outside the prefix: `feed/` (runtime RSS), `api/social/`
+  (runtime profile stats), `og/` (prerendered OG images), `sitemap.xml/`,
+  `robots.txt/`.
 - `src/lib/content.ts`: typed access to Velite output (posts, pages,
   categories, projects, use). The types are Velite's own, generated from
   the schemas in `velite.config.ts` into `.velite/index.d.ts`, so a schema
   change reaches every consumer with no interface to copy by hand. That only
-  holds while the `#velite` alias names the `.velite` directory; pointed at
+  holds while the `#velite` alias names the `.velite` directory. Pointed at
   `index.js`, TypeScript infers from the JSON and loses the literal types.
   Category post counts are derived here from the published posts, so drafts
   and archived posts never inflate them. Collections with inline-localized
   fields expose a `…Of(lang)` accessor that resolves `{ en, zh }` down to
-  plain strings; the raw localized arrays are module-private, so routes and
+  plain strings. The raw localized arrays are module-private, so routes and
   components never see that shape.
-- `content/`: source content. Posts in `content/posts/YYYY-MM-DD title/`;
-  each post directory holds one `<lang>.md` per translation (`en.md`,
-  `zh.md`) plus its images. Translations are optional — every file declares
-  its own `lang`, and list pages show only the current language. Categories
-  in `content/categories/posts.yml`. Standalone page prose in
-  `content/pages/<slug>/<lang>.md`, same one-file-per-language shape but
-  every language is required, since the route prerenders at a fixed URL in
-  each; the route owns the URL, so `slug` is only a lookup key. Pages render
-  through the same markdown pipeline as posts. Structured (non-prose) content
-  is YAML instead: `content/projects/projects.yml` and
-  `content/use/use.yml`. Array order is display order, and only the fields
-  that actually vary carry an inline `{ en, zh }`. By convention each of
-  these directories holds one array file named after the collection, but the
-  patterns are globs (`projects/*.yml`), so splitting a list across files
-  would load and merge silently — and ordering would then follow the glob.
-- `static/`: static assets, copied verbatim. `_headers` (project root) holds
-  Cloudflare cache rules. `static/blog/` is generated by Velite (gitignored);
-  `static/static/` is committed by hand and served at `/static/…` (inline
-  art), which is why `/static` is a non-localized prefix.
+- `src/lib/dictionaries/`: UI strings and typed config only. `en.ts` is the
+  canonical shape and `zh.ts` must mirror it. The shape is type-enforced, so
+  `pnpm check` catches drift. Anything with a reader as its audience (prose,
+  a list, a blurb) goes in `content/`. Two deliberate exceptions stay here:
+  `contacts`, because `kind` binds to `SocialCardKind`, which picks both the
+  hover card and its icon (`socialCardIcons` in `src/lib/social.ts`), so
+  moving it to YAML would sever that type-checked link to translate one
+  field; and `social`, which is hover-card chrome, meaningless outside
+  `SocialHoverCard.svelte`.
+- `src/lib/site-config.ts`: `SITE_URL`, the one origin every absolute URL
+  (canonical, OG, feed, sitemap, JSON-LD, share links) is built from.
+  Nothing else lives there.
+- `src/app.html`: the pre-paint script mirrors the `color-mode` values and
+  holds a `preload` class on `<html>` until `load`. `app.css` disables
+  transitions under it. Without the class, a layout forced before the
+  stylesheet lands (Web Inspector, a password manager) makes WebKit animate
+  every transition from UA defaults. It also links the Google Fonts
+  stylesheet, so the font CSS downloads alongside the app stylesheet rather
+  than waiting on a CSS `@import`.
+- `PrinterRobot.svelte`: the mascot on the printer's top edge. Its styles
+  live in the `.robot-*` block in `app.css`, not in the component.
+- `static/`: copied verbatim. `static/blog/` is generated by Velite
+  (gitignored). `static/static/` is committed by hand and served at
+  `/static/…` (inline art), which is why `/static` is a non-localized
+  prefix. Cloudflare cache rules live in `_headers` at the project root.
 - `assets/icon.jpg`: source of truth for the site icons and logo. `pnpm icons`
   (`scripts/generate-icons.mjs`, via sharp) regenerates `static/{favicon.ico,
   icon.png,icon-192.png,apple-icon.png,icon-128.png}` from it; commit the
   regenerated files. The header brand plate and the OG card footer show
   `static/icon-128.png`. The source is a raster image, so there is no SVG
   icon and no Safari `mask-icon`.
-- Root config: `svelte.config.js`, `vite.config.ts`, `velite.config.ts`,
-  `wrangler.jsonc`, `tsconfig.json`, `pnpm-workspace.yaml` (the build
-  allowlist). pnpm blocks a just-published dependency until it clears the
-  release-age window; to take one early, list it under
-  `minimumReleaseAgeExclude`, and delete the entry once it has aged out.
-  `pnpm install` reports whether the lockfile passes the policy without it.
+- `pnpm-workspace.yaml`: the build allowlist. pnpm blocks a just-published
+  dependency until it clears the release-age window. To take one early, list
+  it under `minimumReleaseAgeExclude`, and delete the entry once it has aged
+  out. `pnpm install` reports whether the lockfile passes the policy without
+  it.
 
 ## Build, Test, and Development Commands
-- `pnpm install`: Install dependencies (pnpm only; no npm/yarn lockfiles).
-- `pnpm dev`: Start local dev server (runs Velite in watch mode).
-- `pnpm check`: svelte-check type checking. Run before PRs.
-- `pnpm build`: Production build; prerenders every page and OG image.
-- `pnpm preview`: Build + preview in the Workers runtime (wrangler dev).
-- `pnpm deploy`: Build + deploy to Cloudflare Workers.
-- `pnpm upload`: Build + upload a Workers preview version (no production
-  release).
-CI runs check and build on push via `.github/workflows/ci.yml`. Deployment is
-handled by Cloudflare Workers Builds (Git integration): its dashboard deploy
-commands run `wrangler deploy` on main (production) and
+- `pnpm install`: pnpm only; no npm/yarn lockfiles.
+- `pnpm dev`: local dev server; the Vite plugin runs Velite in watch mode.
+- `pnpm check`: svelte-check type checking.
+- `pnpm build`: production build; prerenders every page and OG image.
+- `pnpm preview`: build, then serve in the Workers runtime (wrangler dev).
+- `pnpm deploy`: build, then deploy to Cloudflare Workers.
+- `pnpm upload`: build, then upload a Workers preview version (no
+  production release).
+
+There is no test suite. `pnpm check` and `pnpm build` are the gate. Run both
+before opening a PR. CI runs the same two on every push
+(`.github/workflows/ci.yml`).
+
+Cloudflare Workers Builds (Git integration) handles deployment. Its dashboard
+deploy commands run `wrangler deploy` on main (production) and
 `wrangler versions upload` on other branches (preview only).
 `scripts/deploy.mjs` applies the same main-only rule via `WORKERS_CI_BRANCH`
 as an in-repo backstop.
@@ -103,18 +89,18 @@ as an in-repo backstop.
   Cloudflare Cache API.
 - `/api/social` serves live GitHub/X profile stats for the social hover
   cards (`src/lib/components/SocialHoverCard.svelte`). It layers caches:
-  edge Cache API → `SOCIAL_CACHE` KV last-good snapshot (binding in
-  `wrangler.jsonc`; the code tolerates a missing binding in local dev) →
-  committed fallback `src/lib/social-fallback.json`.
+  edge Cache API, then the `SOCIAL_CACHE` KV last-good snapshot (binding in
+  `wrangler.jsonc`; the code tolerates a missing binding in local dev), then
+  the committed fallback `src/lib/social-fallback.json`.
 - OG images are rendered at build time with satori + resvg
-  (`src/lib/og/image.ts`); CJK glyph subsets are fetched during the build,
+  (`src/lib/og/image.ts`). CJK glyph subsets are fetched during the build,
   so builds need network access.
 - Icons go through `src/lib/icons.ts`. Generic UI icons are Lucide
   components, imported one per icon (`@lucide/svelte/icons/<name>`) so the
-  bundle stays tree-shaken; `customIconPaths` holds inline 24x24 filled paths
-  for what Lucide won't cover — brand marks, which Lucide excludes on
-  purpose. `Icon.svelte` picks the branch by name, so a new icon means an
-  entry in one map or the other, never both.
+  bundle stays tree-shaken. `customIconPaths` holds inline 24x24 filled
+  paths for brand marks, which Lucide excludes on purpose. `Icon.svelte`
+  picks the branch by name, so a new icon means an entry in one map or the
+  other, never both.
 - A new non-localized top-level path must be added to
   `NON_LOCALIZED_PREFIXES` in `src/hooks.server.ts`, or the locale redirect
   swallows it. A new static page also needs an entry in `PAGE_ICONS`
@@ -122,40 +108,54 @@ as an in-repo backstop.
   to get an OG image.
 
 ## Content Notes
-- Post frontmatter (`velite.config.ts`): required `title` (≤99 chars),
-  `slug`, `lang`, `date`, `categories`; optional `updated`, `cover`, `video`,
-  `description` (≤999), `keywords`, `draft`, `archived`, `featured`,
-  `wechatLink`.
-  Translations are linked by matching `slug`.
-- Page frontmatter (`velite.config.ts`): required `slug`, `lang`, `title`
-  (≤99 chars); optional `description` (≤999). A page missing a translation
-  aborts the build in the Velite `prepare` step.
-- Every cap and required field below is enforced: Velite runs with
-  `strict: true`, so a schema violation fails `pnpm build` (and CI) instead
-  of being logged and shipped. `prepare` gathers every cross-collection
-  problem it finds and throws them as one error.
-- Project entries (`content/projects/projects.yml`): required `slug`, `name`
-  (plain, or `{ en, zh }` for a product named per language),
-  `description` (`{ en, zh }`, ≤100 chars each), `link`; optional `image`, a
-  path into `static/static/` that nothing validates. The blurb renders
-  `line-clamp-1`, so keep it well under the cap.
-- Use groups (`content/use/use.yml`): one record per group — `slug`, `label`
-  (`{ en, zh }`, ≤20), and `items` of `label` (`{ en, zh }`, ≤30) plus
-  `value` (≤60). `value` is a product name, so it is plain, not localized;
-  listing something with a language-specific name means widening the schema.
-- Every `categories` entry must exist in `content/categories/posts.yml`, or
-  the Velite `prepare` step aborts the build. Category `name` is capped at
-  20 chars, `description` at 100.
-- `prepare` rejects duplicate keys in every collection — posts and pages by
-  `lang/slug`, categories, projects and use groups by `slug`, and use
-  items by `value`, since they have no slug. These are the keys the list
-  pages pass to `{#each}`, and Svelte throws on a repeated key, so a
-  duplicate is a broken page rather than a cosmetic slip. Adding a collection
-  with a keyed `{#each}` means adding a row to the `keyed` array.
-- `draft: true` posts render under `pnpm dev` only; they are dropped from the
-  production build (`src/lib/content.ts`). `archived: true` posts stay in
-  the repo but never render, in dev or production; the source and its
-  images are kept, nothing else.
+Velite runs with `strict: true`. A violation of any cap or required field
+below fails `pnpm build` (and CI) instead of being logged and shipped. The
+`prepare` step gathers every cross-collection problem it finds and throws
+them as one error.
+
+- Posts: `content/posts/YYYY-MM-DD title/` holds one `<lang>.md` per
+  translation plus the post's images. `en.md` comes first; add `zh.md` only
+  when the translation exists. Every file declares its own `lang`,
+  translations are linked by matching `slug`, and list pages show only the
+  current language.
+- Post frontmatter: required `title` (≤99 chars), `slug`, `lang`, `date`,
+  `categories`; optional `updated`, `cover`, `video`, `description` (≤999),
+  `keywords`, `draft`, `archived`, `featured`, `wechatLink`.
+- `draft: true` posts render under `pnpm dev` only; `src/lib/content.ts`
+  drops them from the production build. `archived: true` posts stay in the
+  repo but never render, in dev or production. The source and its images
+  are kept, nothing else.
+- Categories live in `content/categories/posts.yml`. Every post
+  `categories` entry must exist there, or `prepare` aborts the build.
+  Category `name` is capped at 20 chars, `description` at 100.
+- Pages: standalone page prose in `content/pages/<slug>/<lang>.md`, one file
+  per language like posts, but every language is required, since the route
+  prerenders at a fixed URL in each. A missing translation aborts the build
+  in `prepare`. The route owns the URL, so `slug` is only a lookup key.
+  Pages render through the same markdown pipeline as posts. Frontmatter:
+  required `slug`, `lang`, `title` (≤99 chars); optional `description`
+  (≤999).
+- Structured (non-prose) content is YAML: `content/projects/projects.yml`
+  and `content/use/use.yml`. Array order is display order, and only the
+  fields that actually vary carry an inline `{ en, zh }`. By convention each
+  directory holds one array file named after the collection, but the
+  patterns are globs (`projects/*.yml`), so splitting a list across files
+  would load and merge silently, and ordering would then follow the glob.
+- Project entries: required `slug`, `name` (plain, or `{ en, zh }` for a
+  product named per language), `description` (`{ en, zh }`, ≤100 chars
+  each), `link`; optional `image`, a path into `static/static/` that nothing
+  validates. The blurb renders `line-clamp-1`, so keep it well under the
+  cap.
+- Use groups: one record per group with `slug`, `label` (`{ en, zh }`,
+  ≤20), and `items` of `label` (`{ en, zh }`, ≤30) plus `value` (≤60).
+  `value` is a product name, so it is plain, not localized. Listing
+  something with a language-specific name means widening the schema.
+- `prepare` rejects duplicate keys in every collection: posts and pages by
+  `lang/slug`, categories, projects and use groups by `slug`, and use items
+  by `value`, since they have no slug. These are the keys the list pages
+  pass to `{#each}`, and Svelte throws on a repeated key, so a duplicate is
+  a broken page rather than a cosmetic slip. Adding a collection with a
+  keyed `{#each}` means adding a row to the `keyed` array.
 
 ## Coding Style & Naming Conventions
 - Language: TypeScript (strict). Framework: SvelteKit 2 + Svelte 5 (runes).
@@ -165,23 +165,20 @@ as an in-repo backstop.
 - Styling: Tailwind CSS 4 (CSS-first config in `src/app.css`).
 - Typography: every font size is a role token from `@theme` in `app.css`
   (`text-display`, `title`, `brand`, `item`, `subtitle`, `meta`, `data`,
-  `label`, `micro`, `prose`, `prose-h1..3`); each carries its own leading,
-  and the `sm` step lives in one media block beside it. No arbitrary
-  `text-[Npx]` or `leading-[…]`. No letter-spacing anywhere: no `tracking-*`
-  class, no `letter-spacing` in CSS, no `letterSpacing` in OG images.
-  Weight is 400 or 700 only: B612
-  has nothing between, and PingFang does, so a `font-medium` would split en
-  and zh. `[lang|="zh"]` bumps label/micro by 1px and `[lang|="en"]` restores
-  them, so the nearest `lang` ancestor wins. Text that stays Latin on zh
-  pages takes `lang="en"` on the element carrying the type class (CJK on en
-  pages takes `lang="zh"`), since size resolves there and children inherit
-  the px.
+  `label`, `micro`, `prose`, `prose-h1..3`). Each carries its own leading,
+  and the `sm` step lives in one media block beside it. Use the tokens, not
+  arbitrary `text-[Npx]` or `leading-[…]`.
+- Letter-spacing stays at the default everywhere: no `tracking-*` class, no
+  `letter-spacing` in CSS, no `letterSpacing` in OG images.
+- Weight is 400 or 700 only. B612 has nothing between, and PingFang does,
+  so a `font-medium` would split en and zh.
+- `[lang|="zh"]` bumps label/micro by 1px and `[lang|="en"]` restores them,
+  so the nearest `lang` ancestor wins. Text that stays Latin on zh pages
+  takes `lang="en"` on the element carrying the type class (CJK on en pages
+  takes `lang="zh"`), since size resolves there and children inherit the
+  px.
 
-## Commit & Pull Request Guidelines
-- Commits: clear, imperative messages (e.g., "Update work entries").
-- i18n: `zh.ts` must mirror `en.ts` — the shape is type-enforced, so `pnpm
-  check` catches drift. Post translations are optional; add `zh.md` only when
-  the translation actually exists.
-- Content: new posts use `content/posts/YYYY-MM-DD title/` with `en.md`
-  (plus `zh.md` if translated) and images alongside.
-- Checks: there is no test suite — `pnpm check` and `pnpm build` are the gate.
+## Commits & Pull Requests
+- Titles use Conventional Commits, `type(scope): subject`, imperative, for
+  example `fix(lamp): make the bulb glow a circle around the globe`. PRs
+  are squash-merged, so the PR title becomes the commit subject on main.
