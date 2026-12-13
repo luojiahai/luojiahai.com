@@ -22,7 +22,8 @@
   `projectsOf(lang)` and `useGroupsOf(lang)`, which resolve `{ en, zh }`
   down to plain strings. Their raw localized arrays are module-private, so
   routes and components never see that shape. Categories are the exception.
-  `categories` ships `name` raw, and callers read `name[lang]`.
+  `categories` ships `name`, `description` and `permalink` as `{ en, zh }`,
+  and callers index them with `[lang]`.
 - `src/lib/dictionaries/`: UI strings and typed config only. `en.ts` is the
   canonical shape and `zh.ts` must mirror it. The shape is type-enforced, so
   `pnpm check` catches drift. Anything with a reader as its audience (prose,
