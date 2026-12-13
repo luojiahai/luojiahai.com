@@ -44,4 +44,5 @@ Velite turns `content/` into typed data:
   only `main` deploys to production. Other branches upload a preview version.
 - `pnpm upload`: build and upload a preview version without a production
   release.
-- `pnpm icons`: regenerate the site icons from `assets/icon.jpg`.
+- `pnpm icons`: regenerate the site icons from `assets/icon.svg` and the
+  header avatar from `assets/avatar.jpg`.

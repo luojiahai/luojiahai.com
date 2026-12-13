@@ -130,7 +130,7 @@ async function loadCjkSubset(text: string): Promise<Font[]> {
 // Building blocks
 // ---------------------------------------------------------------------------
 
-const SITE_ICON_DATA_URI = `data:image/png;base64,${readFileSync("static/icon-128.png").toString("base64")}`;
+const AVATAR_DATA_URI = `data:image/png;base64,${readFileSync("static/avatar-128.png").toString("base64")}`;
 
 const ICON_SIZE = 32;
 
@@ -261,7 +261,7 @@ function footer(card: OgCard): Node {
           },
         },
         h("img", {
-          src: SITE_ICON_DATA_URI,
+          src: AVATAR_DATA_URI,
           width: 40,
           height: 40,
           style: {
