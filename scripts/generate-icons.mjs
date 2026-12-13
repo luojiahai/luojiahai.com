@@ -21,9 +21,12 @@ function iconPng(size) {
   return rasterize(size).png({ compressionLevel: 9 }).toBuffer();
 }
 
+// The icon is a full-bleed square, so the touch icon needs no padding: iOS
+// rounds the corners itself.
 for (const [name, size] of [
   ["icon.png", 512],
   ["icon-192.png", 192],
+  ["apple-icon.png", 180],
 ]) {
   writeFileSync(join(root, "static", name), await iconPng(size));
   console.log(`wrote static/${name} (${size}x${size})`);
@@ -31,23 +34,6 @@ for (const [name, size] of [
 
 copyFileSync(icon, join(root, "static/icon.svg"));
 console.log("wrote static/icon.svg");
-
-// iOS fills transparency with black and rounds the corners itself, so the
-// touch icon sits on the bench colour (the manifest's theme_color) with room
-// to spare around the disc.
-const APPLE_SIZE = 180;
-const APPLE_MARK = 136;
-const inset = (APPLE_SIZE - APPLE_MARK) / 2;
-writeFileSync(
-  join(root, "static/apple-icon.png"),
-  await sharp({
-    create: { width: APPLE_SIZE, height: APPLE_SIZE, channels: 3, background: "#d2d1c7" },
-  })
-    .composite([{ input: await iconPng(APPLE_MARK), left: inset, top: inset }])
-    .png({ compressionLevel: 9 })
-    .toBuffer(),
-);
-console.log(`wrote static/apple-icon.png (${APPLE_SIZE}x${APPLE_SIZE})`);
 
 // ICO container with PNG entries, which every browser since IE 11 reads.
 const icoSizes = [48, 32, 16];
