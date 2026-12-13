@@ -97,7 +97,6 @@
   const kindLabels = $derived<Record<SocialCardKind, string>>({
     github: "GITHUB",
     x: "X",
-    instagram: "INSTAGRAM",
     xiaohongshu: "小红书",
     email: dictionary.social.emailLabel,
   });
@@ -217,8 +216,8 @@
           >
             {dictionary.social.recentActivity}
           </div>
-        {:else if kind === "x" || kind === "instagram"}
-          {@const profile = stats[kind]}
+        {:else if kind === "x"}
+          {@const profile = stats.x}
           <div class="flex items-baseline gap-1.5">
             <span
               class="font-mono text-data font-bold text-printer-ink dark:text-printer-ink-dark"

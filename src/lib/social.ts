@@ -35,7 +35,6 @@ export interface SocialStats {
   fetchedAt: string;
   github: GitHubStats;
   x: ProfileStats;
-  instagram: ProfileStats;
 }
 
 type LiveKind = Exclude<keyof SocialStats, "fetchedAt">;
@@ -60,7 +59,6 @@ export function isStaticKind(kind: SocialCardKind): kind is StaticKind {
 export const socialCardIcons: Record<SocialCardKind, IconName> = {
   github: "github",
   x: "x",
-  instagram: "instagram",
   xiaohongshu: "xiaohongshu",
   email: "mail",
 };
@@ -72,7 +70,7 @@ export const socialFallback: SocialStats = fallback;
  * and the server keys its edge cache by it, so after a shape change neither
  * the browser nor the edge serves a payload written for the old one.
  */
-export const SOCIAL_STATS_VERSION = 5;
+export const SOCIAL_STATS_VERSION = 6;
 
 /**
  * Whether a payload read back from a cache or the network has the current
@@ -82,7 +80,6 @@ export function isSocialStats(value: unknown): value is SocialStats {
   const stats = value as Partial<SocialStats> | null;
   return (
     typeof stats?.github?.levels === "string" &&
-    stats.x != null &&
-    typeof stats.instagram?.posts === "number"
+    typeof stats.x?.posts === "number"
   );
 }

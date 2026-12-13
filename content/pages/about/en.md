@@ -13,4 +13,4 @@ I write code for a living, except the code is all written by AI. I work full-tim
 
 I like eating, cooking, and grocery shopping. Food I cook myself doesn't give me heartburn. Grocery shopping isn't just for buying ingredients. It's also my only exercise, and I can wander a supermarket for an hour or two without getting tired. In case you are interested, here are the [things I'm using](/en/about/use).
 
-I don't really like talking, so please don't voice or video call me. Texting is the best way to reach me. You can find me on [X](https://x.com/luojiahai), [Instagram](https://instagram.com/luojiahai), or [GitHub](https://github.com/luojiahai), or email me at [hi@luojiahai.com](mailto:hi@luojiahai.com).
+I don't really like talking, so please don't voice or video call me. Texting is the best way to reach me. You can find me on [X](https://x.com/luojiahai) or [GitHub](https://github.com/luojiahai), or email me at [hi@luojiahai.com](mailto:hi@luojiahai.com).

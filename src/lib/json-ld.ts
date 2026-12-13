@@ -23,7 +23,6 @@ export function generateWebSiteJsonLd(options: JsonLdWebSite): object {
       url: SITE_URL,
       sameAs: [
         "https://x.com/luojiahai",
-        "https://instagram.com/luojiahai",
         "https://github.com/luojiahai",
         "https://www.xiaohongshu.com/user/profile/5c8e525c000000001203a0ba",
       ],
