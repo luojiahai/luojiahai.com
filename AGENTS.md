@@ -110,10 +110,10 @@ as an in-repo backstop.
   to get an OG image.
 
 ## Content Notes
-Velite (`velite.config.ts`) runs with `strict: true`. A violation of any cap or required field
-below fails `pnpm build` (and CI) instead of being logged and shipped. The
-`prepare` step gathers every cross-collection problem it finds and throws
-them as one error.
+Velite (`velite.config.ts`) runs with `strict: true`. A violation of any
+cap or required field below fails `pnpm build` (and CI) instead of being
+logged and shipped. The `prepare` step gathers every cross-collection
+problem it finds and throws them as one error.
 
 - Posts: `content/posts/YYYY-MM-DD title/` holds one `<lang>.md` per
   translation plus the post's images. Write `en.md`, and add `zh.md` only
