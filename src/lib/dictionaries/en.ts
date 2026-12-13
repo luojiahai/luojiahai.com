@@ -11,14 +11,9 @@ interface Contact {
 
 const contacts: Contact[] = [
   {
-    label: "X",
+    label: "X (Twitter)",
     link: "https://x.com/luojiahai",
     kind: "x",
-  },
-  {
-    label: "Instagram",
-    link: "https://instagram.com/luojiahai",
-    kind: "instagram",
   },
   {
     label: "GitHub",
