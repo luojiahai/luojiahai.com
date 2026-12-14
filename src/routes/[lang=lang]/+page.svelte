@@ -41,12 +41,12 @@
   <PrintedSection>
     <h1
       lang="en"
-      class="max-w-[11ch] font-sans text-display font-bold text-printer-ink dark:text-printer-ink-dark"
+      class="max-w-[11ch] font-sans text-title font-bold text-printer-ink dark:text-printer-ink-dark"
     >
       {dictionary.meta.name}
     </h1>
     <p
-      class="mt-3 max-w-[42ch] font-sans text-subtitle italic text-printer-ink-light dark:text-printer-ink-light-dark"
+      class="mt-2 max-w-[42ch] font-sans text-subtitle italic text-printer-ink-light dark:text-printer-ink-light-dark"
     >
       {dictionary.meta.motto}
     </p>
