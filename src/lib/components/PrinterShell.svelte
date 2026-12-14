@@ -231,7 +231,7 @@
             </div>
             <div>
               <div
-                class="font-mono text-brand font-bold uppercase text-printer-ink dark:text-printer-ink-dark"
+                class="font-mono text-brand uppercase text-printer-ink dark:text-printer-ink-dark"
               >
                 {dictionary.labels.brandName}
               </div>

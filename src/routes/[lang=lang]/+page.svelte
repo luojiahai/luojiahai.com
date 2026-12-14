@@ -41,7 +41,7 @@
   <PrintedSection>
     <h1
       lang="en"
-      class="max-w-[11ch] font-sans text-display font-bold text-printer-ink dark:text-printer-ink-dark"
+      class="max-w-[11ch] font-sans text-title font-bold text-printer-ink dark:text-printer-ink-dark"
     >
       {dictionary.meta.name}
     </h1>
