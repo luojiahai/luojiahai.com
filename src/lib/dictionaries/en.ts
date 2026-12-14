@@ -71,7 +71,7 @@ const dictionary = {
     empty: "Nothing here yet.",
     shareTo: "Share to: ",
     brandName: "LUOJIAHAI",
-    brandTagline: "INTJ",
+    brandTagline: "Introverted, iNtuitive, Thinking, and Judging (INTJ)",
     backToPosts: "← BACK TO POSTS",
     viewAll: "VIEW ALL →",
     backToAbout: "← BACK TO ABOUT",

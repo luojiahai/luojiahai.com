@@ -44,7 +44,7 @@ const dictionary: Dictionary = {
     empty: "这里还没有内容。",
     shareTo: "分享到：",
     brandName: "LUOJIAHAI",
-    brandTagline: "INTJ",
+    brandTagline: "Introverted, iNtuitive, Thinking, and Judging (INTJ)",
     backToPosts: "← 返回文章",
     viewAll: "查看全部 →",
     backToAbout: "← 返回关于",
