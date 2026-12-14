@@ -217,7 +217,7 @@
         <!-- Brand plate -->
         <div class="relative mb-4.5 flex items-start justify-between sm:mb-8">
           <div class="flex items-center gap-4 sm:gap-5">
-            <div class="relative">
+            <div class="relative shrink-0">
               <div
                 class="absolute -inset-2 rounded-full bg-black/5 dark:bg-white/[0.08] shadow-inner"
               ></div>

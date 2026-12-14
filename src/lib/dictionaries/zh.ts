@@ -5,7 +5,7 @@ const dictionary: Dictionary = {
   meta: {
     name: "LUOJIAHAI",
     websiteName: "luojiahai",
-    motto: "你好，世界！",
+    motto: "The sky is not the limit.",
     fillKeywords(keywords?: string[]): string[] {
       return [
         "luojiahai",
@@ -44,7 +44,7 @@ const dictionary: Dictionary = {
     empty: "这里还没有内容。",
     shareTo: "分享到：",
     brandName: "LUOJIAHAI",
-    brandTagline: "The sky is not the limit.",
+    brandTagline: "Introverted, iNtuitive, Thinking, and Judging (INTJ)",
     backToPosts: "← 返回文章",
     viewAll: "查看全部 →",
     backToAbout: "← 返回关于",
