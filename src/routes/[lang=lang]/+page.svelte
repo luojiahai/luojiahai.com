@@ -46,7 +46,7 @@
       {dictionary.meta.name}
     </h1>
     <p
-      class="mt-3 max-w-[42ch] font-sans text-subtitle italic text-printer-ink-light dark:text-printer-ink-light-dark"
+      class="mt-2 max-w-[42ch] font-sans text-subtitle italic text-printer-ink-light dark:text-printer-ink-light-dark"
     >
       {dictionary.meta.motto}
     </p>
