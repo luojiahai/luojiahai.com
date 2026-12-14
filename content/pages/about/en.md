@@ -2,15 +2,15 @@
 slug: about
 lang: en
 title: About
-description: Things about me.
+description: Who I am and how to reach me.
 ---
 
-This is my website. I update it whenever I feel like it, and anything could show up here. "luojiahai" is the Pinyin (Mandarin romanization) of my Chinese name, and it's my username on (almost) every platform. If you can't find me somewhere, either someone took the name or I'm not on that platform.
+This is my personal website. I update it when I want to, and it has no fixed topic. "luojiahai" is my Chinese name in Pinyin, the standard romanization of Mandarin. I use it as my username on almost every platform. If you can't find me on a platform, someone else took the name or I don't use that platform.
 
-I'm an INTJ (the grumpy purple old man type) and a Cancer (I don't usually mention that, since I don't really get star signs). I was born in Haizhu District, Guangzhou, Guangdong Province, People's Republic of China, later moved to Australia, and now live in Melbourne. I'm not a big fan of Australia. It's really boring. I wouldn't recommend coming.
+I'm an INTJ. Chinese internet users call that type the "grumpy purple old man". My star sign is Cancer, but I don't follow astrology, so I rarely mention it. I was born in Haizhu District, Guangzhou, Guangdong Province, People's Republic of China. I later moved to Australia, and I now live in Melbourne. I don't like Australia much because it's boring. I don't recommend living here.
 
-I write code for a living, except the code is all written by AI. I work full-time at a local company that isn't big tech, and in my spare time I tinker with random stuff. Back in university I still programmed the artisanal, old-school way: writing code on paper with a pen. No exaggeration.
+My job is to write code, but AI writes all of it. I work full time at a local company that isn't a big tech company. In my spare time, I work on whatever interests me. At university, I still wrote code by hand, on paper with a pen. I'm not exaggerating.
 
-I like eating, cooking, and grocery shopping. Food I cook myself doesn't give me heartburn. Grocery shopping isn't just for buying ingredients. It's also my only exercise, and I can wander a supermarket for an hour or two without getting tired. In case you are interested, here are the [things I'm using](/en/about/use).
+I like to eat, cook, and shop for groceries. Food that I cook doesn't give me heartburn. Grocery shopping is also my only exercise. I can walk around a supermarket for one or two hours and not get tired. Here is a list of [the hardware and software I use](/en/about/use).
 
-I don't really like talking, so please don't voice or video call me. Texting is the best way to reach me. You can find me on [X](https://x.com/luojiahai) or [GitHub](https://github.com/luojiahai), or email me at [hi@luojiahai.com](mailto:hi@luojiahai.com).
+I don't like to talk, so don't call me by voice or video. Text is the best way to reach me. You can find me on [X](https://x.com/luojiahai) or [GitHub](https://github.com/luojiahai), or email me at [hi@luojiahai.com](mailto:hi@luojiahai.com).
