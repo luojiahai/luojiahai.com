@@ -1,13 +1,13 @@
-// Regenerates the site icons in static/ from assets/icon.svg (the shark-fin
-// mark) and the header avatar from assets/avatar.jpg.
+// Regenerates the raster site icons in static/ from static/icon.svg (the
+// shark-fin mark, served as is) and the header avatar from assets/avatar.jpg.
 // Run with: pnpm icons
 import sharp from "sharp";
-import { copyFileSync, writeFileSync } from "node:fs";
+import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const icon = join(root, "assets/icon.svg");
+const icon = join(root, "static/icon.svg");
 const avatar = join(root, "assets/avatar.jpg");
 
 // sharp draws the SVG at the resize target, so every size is a fresh vector
@@ -30,9 +30,6 @@ for (const [name, size] of [
   writeFileSync(join(root, "static", name), await iconPng(size));
   console.log(`wrote static/${name} (${size}x${size})`);
 }
-
-copyFileSync(icon, join(root, "static/icon.svg"));
-console.log("wrote static/icon.svg");
 
 // ICO container with PNG entries, which every browser since IE 11 reads.
 const icoSizes = [48, 32, 16];
