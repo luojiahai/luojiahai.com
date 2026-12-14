@@ -223,7 +223,7 @@
               ></div>
               <img
                 class="relative z-10 h-9 w-9 rounded-full shadow-sm ring-1 ring-black/10 dark:ring-white/[0.15] sm:h-10 sm:w-10"
-                src="/icon-128.png"
+                src="/avatar-128.png"
                 alt=""
                 width="40"
                 height="40"

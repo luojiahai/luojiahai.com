@@ -1,4 +1,5 @@
-// Regenerates the site icons in static/ from assets/icon.jpg.
+// Regenerates the raster site icons in static/ from static/icon.svg (the
+// shark-fin mark, served as is) and the header avatar from assets/avatar.jpg.
 // Run with: pnpm icons
 import sharp from "sharp";
 import { writeFileSync } from "node:fs";
@@ -6,27 +7,33 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const source = join(root, "assets/icon.jpg");
+const icon = join(root, "static/icon.svg");
+const avatar = join(root, "assets/avatar.jpg");
 
-const pngs = [
+// sharp draws the SVG at the resize target, so every size is a fresh vector
+// render. Flattening onto ink keeps every icon opaque even if the artwork
+// stops filling its viewBox: iOS paints transparent touch-icon pixels black.
+function iconPng(size) {
+  return sharp(icon)
+    .resize(size, size)
+    .flatten({ background: "#0b0b0b" })
+    .png({ compressionLevel: 9 })
+    .toBuffer();
+}
+
+// The touch icon needs no padding: iOS rounds the corners itself.
+for (const [name, size] of [
   ["icon.png", 512],
   ["icon-192.png", 192],
   ["apple-icon.png", 180],
-  ["icon-128.png", 128],
-];
-const icoSizes = [48, 32, 16];
-
-function png(size) {
-  return sharp(source).resize(size, size).png({ compressionLevel: 9 }).toBuffer();
-}
-
-for (const [name, size] of pngs) {
-  writeFileSync(join(root, "static", name), await png(size));
+]) {
+  writeFileSync(join(root, "static", name), await iconPng(size));
   console.log(`wrote static/${name} (${size}x${size})`);
 }
 
 // ICO container with PNG entries, which every browser since IE 11 reads.
-const images = await Promise.all(icoSizes.map(png));
+const icoSizes = [48, 32, 16];
+const images = await Promise.all(icoSizes.map(iconPng));
 const header = Buffer.alloc(6 + images.length * 16);
 header.writeUInt16LE(1, 2);
 header.writeUInt16LE(images.length, 4);
@@ -43,3 +50,10 @@ images.forEach((image, i) => {
 });
 writeFileSync(join(root, "static/favicon.ico"), Buffer.concat([header, ...images]));
 console.log(`wrote static/favicon.ico (${icoSizes.join(", ")})`);
+
+// The header brand plate and the OG card footer show the avatar.
+writeFileSync(
+  join(root, "static/avatar-128.png"),
+  await sharp(avatar).resize(128, 128).png({ compressionLevel: 9 }).toBuffer(),
+);
+console.log("wrote static/avatar-128.png (128x128)");

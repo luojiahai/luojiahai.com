@@ -21,7 +21,9 @@
   Cache-Control: public, max-age=86400
 /apple-icon.png
   Cache-Control: public, max-age=86400
-/icon-128.png
+/icon.svg
+  Cache-Control: public, max-age=86400
+/avatar-128.png
   Cache-Control: public, max-age=86400
 /site.webmanifest
   Cache-Control: public, max-age=86400

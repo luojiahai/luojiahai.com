@@ -34,4 +34,4 @@ Velite 把 `content/` 转成带类型的数据：
 - `pnpm preview`：构建并在本地 Workers 运行时中预览。
 - `pnpm deploy`：构建并部署到 Cloudflare Workers。在 Cloudflare 的 CI 中，只有 `main` 分支部署到生产环境，其他分支只上传预览版本。
 - `pnpm upload`：构建并上传预览版本，不发布到生产环境。
-- `pnpm icons`：从 `assets/icon.jpg` 重新生成站点图标。
+- `pnpm icons`：从 `static/icon.svg` 重新生成站点图标，并从 `assets/avatar.jpg` 重新生成页眉头像。

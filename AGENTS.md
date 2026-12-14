@@ -50,12 +50,21 @@
   (gitignored). `static/static/` is committed by hand and served at
   `/static/…` (inline art), which is why `/static` is a non-localized
   prefix. Cloudflare cache rules live in `_headers` at the project root.
-- `assets/icon.jpg`: source of truth for the site icons and logo. `pnpm icons`
-  (`scripts/generate-icons.mjs`, via sharp) regenerates `static/{favicon.ico,
-  icon.png,icon-192.png,apple-icon.png,icon-128.png}` from it; commit the
-  regenerated files. The header brand plate and the OG card footer show
-  `static/icon-128.png`. The source is a raster image, so there is no SVG
-  icon and no Safari `mask-icon`.
+- `static/icon.svg` and `assets/avatar.jpg`: the two image sources. The SVG
+  is the site icon, a shark fin over an orange sea on a full-bleed ink
+  square with sharp corners, and is served as is as the SVG favicon, so
+  edit it in place. It uses one palette in light and dark mode.
+  The JPG is the owner's avatar. Keep them apart: the icon stands for the
+  site (browser tab, iOS home screen, PWA manifest), and the avatar stands
+  for the person (the header brand plate and the OG card footer, both
+  `static/avatar-128.png`). `pnpm icons`
+  (`scripts/generate-icons.mjs`, via sharp) regenerates
+  `static/{favicon.ico,icon.png,icon-192.png,apple-icon.png}` from the SVG
+  and `static/avatar-128.png` from the JPG; commit the regenerated
+  files. The script flattens every icon onto ink, so the files are opaque
+  and `apple-icon.png` needs no padding: iOS rounds its corners. There is
+  no Safari `mask-icon`: Safari 26 and later read the SVG favicon, and
+  older Safari falls back to `favicon.ico`.
 - `pnpm-workspace.yaml`: the build allowlist. pnpm blocks a just-published
   dependency until it clears the release-age window. To take one early, list
   it under `minimumReleaseAgeExclude`, and delete the entry once it has aged
