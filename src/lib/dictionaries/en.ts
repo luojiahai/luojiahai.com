@@ -31,7 +31,7 @@ const dictionary = {
   meta: {
     name: "LUOJIAHAI",
     websiteName: "luojiahai",
-    motto: "Hello, World!",
+    motto: "The sky is not the limit.",
     fillKeywords(keywords?: string[]): string[] {
       return [
         "luojiahai",
@@ -71,7 +71,7 @@ const dictionary = {
     empty: "Nothing here yet.",
     shareTo: "Share to: ",
     brandName: "LUOJIAHAI",
-    brandTagline: "The sky is not the limit.",
+    brandTagline: "INTJ",
     backToPosts: "← BACK TO POSTS",
     viewAll: "VIEW ALL →",
     backToAbout: "← BACK TO ABOUT",
