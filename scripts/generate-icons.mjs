@@ -1,5 +1,5 @@
 // Regenerates the raster site icons in static/ from static/icon.svg (the
-// shark-fin mark, served as is) and the header avatar from assets/avatar.jpg.
+// tail-fin mark, served as is) and the header avatar from assets/avatar.jpg.
 // Run with: pnpm icons
 import sharp from "sharp";
 import { writeFileSync } from "node:fs";

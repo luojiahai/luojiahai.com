@@ -51,7 +51,7 @@
   `/static/…` (inline art), which is why `/static` is a non-localized
   prefix. Cloudflare cache rules live in `_headers` at the project root.
 - `static/icon.svg` and `assets/avatar.jpg`: the two image sources. The SVG
-  is the site icon, a shark fin over an orange sea on a full-bleed ink
+  is the site icon, an orange aircraft tail fin on a full-bleed ink
   square with sharp corners, and is served as is as the SVG favicon, so
   edit it in place. It uses one palette in light and dark mode.
   The JPG is the owner's avatar. Keep them apart: the icon stands for the
