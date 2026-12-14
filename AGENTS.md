@@ -60,9 +60,10 @@
   (`scripts/generate-icons.mjs`, via sharp) regenerates
   `static/{favicon.ico,icon.svg,icon.png,icon-192.png,apple-icon.png}` from
   the SVG and `static/avatar-128.png` from the JPG; commit the regenerated
-  files. The square fills the canvas, so every icon file is opaque and
-  `apple-icon.png` needs no padding: iOS rounds its corners. There is no
-  Safari `mask-icon`, since Safari reads the SVG favicon.
+  files. The script flattens every icon onto ink, so the files are opaque
+  and `apple-icon.png` needs no padding: iOS rounds its corners. There is
+  no Safari `mask-icon`: Safari 26 and later read the SVG favicon, and
+  older Safari falls back to `favicon.ico`.
 - `pnpm-workspace.yaml`: the build allowlist. pnpm blocks a just-published
   dependency until it clears the release-age window. To take one early, list
   it under `minimumReleaseAgeExclude`, and delete the entry once it has aged

@@ -10,19 +10,18 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const icon = join(root, "assets/icon.svg");
 const avatar = join(root, "assets/avatar.jpg");
 
-// The icon's viewBox is 88 units wide. sharp rasterizes an SVG at its own
-// size by default, so set the density to draw it at the target size instead
-// of scaling up a blurry 88px bitmap.
-const ICON_VIEWBOX = 88;
-function rasterize(size) {
-  return sharp(icon, { density: Math.ceil((72 * size) / ICON_VIEWBOX) }).resize(size, size);
-}
+// sharp draws the SVG at the resize target, so every size is a fresh vector
+// render. Flattening onto ink keeps every icon opaque even if the artwork
+// stops filling its viewBox: iOS paints transparent touch-icon pixels black.
 function iconPng(size) {
-  return rasterize(size).png({ compressionLevel: 9 }).toBuffer();
+  return sharp(icon)
+    .resize(size, size)
+    .flatten({ background: "#0b0b0b" })
+    .png({ compressionLevel: 9 })
+    .toBuffer();
 }
 
-// The icon is a full-bleed square, so the touch icon needs no padding: iOS
-// rounds the corners itself.
+// The touch icon needs no padding: iOS rounds the corners itself.
 for (const [name, size] of [
   ["icon.png", 512],
   ["icon-192.png", 192],
